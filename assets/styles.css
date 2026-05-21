@@ -98,10 +98,8 @@ main { padding-bottom: 3rem; }
 
 .section {
   padding: 3rem 0 2rem;
-  border-bottom: 1px solid var(--border-soft);
-  scroll-margin-top: 80px;
+  /* border-bottom y scroll-margin-top eliminados: navegación por pestañas */
 }
-.section:last-of-type { border-bottom: 0; }
 
 .section-tag {
   display: inline-block;
