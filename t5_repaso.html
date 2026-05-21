@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T5 · Repaso completo · La materia · 2.º ESO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="task-page">
+
+<header class="task-header">
+  <div class="container">
+    <div class="task-title">
+      <h1>📝 Tarea 5 · Repaso completo</h1>
+      <span>Física y Química · 2.º ESO · IES San José de Badajoz</span>
+    </div>
+    <a class="btn btn-ghost" style="color:#f8fafc;border-color:#f8fafc" href="index.html">← Volver a la web</a>
+  </div>
+</header>
+
+<main class="task-main">
+  <div class="container">
+
+    <div class="task-intro">
+      <p><strong>Instrucciones.</strong> Son 15 preguntas de opción múltiple que repasan todo el tema. <strong>El orden cambia cada vez que entres.</strong> Lee con calma: solo hay una respuesta correcta por pregunta. Cuando termines, pulsa <strong>“Ver resultado”</strong>. La pantalla final te dice cuánto has sacado en cada bloque del tema. <strong>Haz captura de pantalla y entrégala en Classroom.</strong> Puedes hacerlo más de una vez y entregar la mejor.</p>
+    </div>
+
+    <div id="quiz-area"></div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div><strong>Cristina Ramos García</strong> · Física y Química · 2.º ESO · LOMLOE</div>
+    <div>Proyecto <strong>CITE-STEAM "IA, FP y robótica inclusiva"</strong> · IES San José de Badajoz</div>
+  </div>
+</footer>
+
+<script src="assets/quiz.js"></script>
+<script>
+  const items = [
+    {
+      q: "¿Qué propiedad diferencia unas sustancias de otras?",
+      options: ["General", "Específica", "Común", "Universal"],
+      correctIndex: 1, bloque: "B1",
+      feedback: "Las propiedades específicas (densidad, T. fusión, T. ebullición) identifican la sustancia."
+    },
+    {
+      q: "¿Cuántos mm hay en 1 m?",
+      options: ["10", "100", "1000", "10 000"],
+      correctIndex: 2, bloque: "B2",
+      feedback: "De m a mm bajas 3 peldaños: ×1000."
+    },
+    {
+      q: "Convierte 2 km a m",
+      options: ["20 m", "200 m", "2000 m", "20 000 m"],
+      correctIndex: 2, bloque: "B3",
+      feedback: "De km a m bajas 3 peldaños: ×1000. 2 × 1000 = 2000 m."
+    },
+    {
+      q: "¿Qué es una disolución?",
+      options: [
+        "Una mezcla heterogénea",
+        "Una sustancia pura",
+        "Una mezcla homogénea",
+        "Un elemento"
+      ],
+      correctIndex: 2, bloque: "B4",
+      feedback: "Una disolución es una mezcla homogénea: los componentes no se distinguen a simple vista."
+    },
+    {
+      q: "Quemar papel es un cambio…",
+      options: ["Físico", "Químico", "Reversible", "Mecánico"],
+      correctIndex: 1, bloque: "B5",
+      feedback: "Al quemar se forman sustancias nuevas (CO₂ y vapor de agua): es químico."
+    },
+    {
+      q: "¿Qué unidad mide el volumen en el SI?",
+      options: ["Litro (L)", "Mililitro (mL)", "Metro cuadrado (m²)", "Metro cúbico (m³)"],
+      correctIndex: 3, bloque: "B2",
+      feedback: "El SI usa el metro cúbico (m³). El litro es muy usado pero no es la unidad SI."
+    },
+    {
+      q: "¿Cuál es el símbolo del oxígeno?",
+      options: ["Os", "O", "Ox", "Or"],
+      correctIndex: 1, bloque: "B4",
+      feedback: "El símbolo del oxígeno es O, número atómico 8."
+    },
+    {
+      q: "Hervir agua es un cambio…",
+      options: ["Químico", "Físico", "Permanente", "De composición"],
+      correctIndex: 1, bloque: "B5",
+      feedback: "El agua hervida sigue siendo H₂O; solo cambia de líquido a gas: físico."
+    },
+    {
+      q: "¿Qué tiene la materia que la define?",
+      options: [
+        "Color y forma",
+        "Solo masa",
+        "Masa y ocupa un espacio",
+        "Solo volumen"
+      ],
+      correctIndex: 2, bloque: "B1",
+      feedback: "La materia es todo lo que tiene masa y ocupa un espacio (volumen)."
+    },
+    {
+      q: "1 litro equivale a…",
+      options: ["1 m³", "1 cm³", "1 dm³", "1 mm³"],
+      correctIndex: 2, bloque: "B3",
+      feedback: "1 L = 1 dm³ exactamente."
+    },
+    {
+      q: "¿Qué es el soluto en una mezcla homogénea?",
+      options: [
+        "La sustancia en mayor cantidad",
+        "La sustancia en menor cantidad",
+        "La que es líquida",
+        "La que es sólida"
+      ],
+      correctIndex: 1, bloque: "B4",
+      feedback: "El soluto es el componente en menor cantidad; el disolvente es el de mayor cantidad."
+    },
+    {
+      q: "Triturar un alimento es un cambio…",
+      options: ["Químico", "Irreversible", "Físico", "De composición"],
+      correctIndex: 2, bloque: "B5",
+      feedback: "Triturar solo cambia el tamaño; la composición es la misma: físico."
+    },
+    {
+      q: "¿Cuál es el número atómico del carbono?",
+      options: ["4", "6", "8", "12"],
+      correctIndex: 1, bloque: "B4",
+      feedback: "El carbono tiene Z = 6."
+    },
+    {
+      q: "Convierte 500 g a kg",
+      options: ["0,05 kg", "0,5 kg", "5 kg", "50 kg"],
+      correctIndex: 1, bloque: "B3",
+      feedback: "De g a kg subes 3 peldaños: ÷1000. 500 ÷ 1000 = 0,5 kg."
+    },
+    {
+      q: "¿Cuál de estas es una mezcla heterogénea?",
+      options: [
+        "Agua con sal",
+        "Aire",
+        "Agua con arena",
+        "Vinagre"
+      ],
+      correctIndex: 2, bloque: "B4",
+      feedback: "En el agua con arena se distinguen los componentes a simple vista: es heterogénea."
+    }
+  ];
+
+  MateriaQuiz.buildMultiple({
+    containerId: "quiz-area",
+    items: items,
+    shuffleItems: true,
+    shuffleOptions: true,
+    scaleTo: 10,
+    bloquesDef: [
+      { id: "B1", titulo: "Bloque 1 · La materia y sus propiedades" },
+      { id: "B2", titulo: "Bloque 2 · Magnitudes y unidades" },
+      { id: "B3", titulo: "Bloque 3 · Cambio de unidades" },
+      { id: "B4", titulo: "Bloque 4 · Tipos de materia" },
+      { id: "B5", titulo: "Bloque 5 · Cambios de la materia" }
+    ]
+  });
+</script>
+
+</body>
+</html>

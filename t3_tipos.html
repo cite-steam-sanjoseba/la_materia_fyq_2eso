@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T3 · Tipos de materia y elementos · 2.º ESO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .fase {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.3rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.2rem;
+      border-top: 5px solid var(--primary);
+    }
+    .fase.fase-b { border-top-color: var(--accent); }
+    .fase.fase-c { border-top-color: var(--warm); }
+    .fase-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: .8rem; flex-wrap: wrap; margin-bottom: .6rem;
+    }
+    .fase-header h3 { margin: 0; }
+    .fase-badge {
+      background: var(--surface-alt);
+      color: var(--muted); font-weight: 700; font-size: .9rem;
+      padding: .25rem .65rem; border-radius: 999px;
+    }
+    .fase-badge.done { background: var(--success-bg); color: var(--success); }
+    .modelo-canvas {
+      height: 70px; display: inline-flex; align-items: center; justify-content: center;
+      min-width: 80px;
+    }
+    .modelo-canvas .bola { width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ff6b6b, #c92a2a); display: inline-block; }
+    .modelo-canvas .bola.azul { background: radial-gradient(circle at 30% 30%, #4dabf7, #1c7ed6); }
+    .modelo-canvas .pareja { display: flex; }
+    .modelo-canvas .pareja .bola + .bola { margin-left: -8px; }
+    .modelo-canvas .cristal-mini { display: grid; grid-template-columns: repeat(4, 14px); gap: 1px; }
+    .modelo-canvas .cristal-mini .bola { width: 14px; height: 14px; }
+    .elemento-card-fc {
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow);
+      margin-bottom: .8rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .elemento-card-fc .tarjeta {
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: .7rem 1rem;
+      min-width: 110px; text-align: center;
+      border-top: 4px solid var(--primary);
+    }
+    .elemento-card-fc .tarjeta .sim { font-size: 2rem; font-weight: 800; line-height: 1; color: var(--primary-dark); }
+    .elemento-card-fc .tarjeta .z { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+    .elemento-card-fc .pregunta { flex: 1; min-width: 220px; }
+  </style>
+</head>
+<body class="task-page">
+
+<header class="task-header">
+  <div class="container">
+    <div class="task-title">
+      <h1>🧪 Tarea 3 · Tipos de materia y elementos</h1>
+      <span>Física y Química · 2.º ESO · IES San José de Badajoz</span>
+    </div>
+    <a class="btn btn-ghost" style="color:#f8fafc;border-color:#f8fafc" href="index.html">← Volver a la web</a>
+  </div>
+</header>
+
+<main class="task-main">
+  <div class="container">
+
+    <div class="task-intro">
+      <p><strong>Instrucciones.</strong> Esta tarea tiene <strong>tres fases independientes</strong>. Pulsa <em>Comprobar fase</em> al terminar cada una. Cuando hayas comprobado las tres, aparecerá el botón <strong>“Ver resultado final”</strong> para obtener tu nota total sobre 10. <strong>Haz captura de pantalla y entrégala en Classroom.</strong></p>
+    </div>
+
+    <!-- ===== FASE A ===== -->
+    <div class="fase fase-a" id="fase-a">
+      <div class="fase-header">
+        <h3>Fase A · Clasifica las sustancias (10 ítems · 4 puntos)</h3>
+        <span class="fase-badge" id="badge-a">Pendiente</span>
+      </div>
+      <p class="text-muted" style="font-size:.95rem">Coloca cada sustancia en su categoría. <strong>En ordenador:</strong> arrastra las tarjetas. <strong>En móvil/tablet:</strong> pulsa <em>Elegir ▾</em> y selecciona la categoría.</p>
+      <div id="fase-a-board"></div>
+      <div class="section-nav">
+        <button class="btn btn-primary" id="check-a" type="button">Comprobar Fase A</button>
+      </div>
+    </div>
+
+    <!-- ===== FASE B ===== -->
+    <div class="fase fase-b" id="fase-b">
+      <div class="fase-header">
+        <h3>Fase B · Modelos de partículas (4 ítems · 2 puntos)</h3>
+        <span class="fase-badge" id="badge-b">Pendiente</span>
+      </div>
+      <p class="text-muted" style="font-size:.95rem">Mira el dibujo y elige qué representa.</p>
+      <div id="fase-b-list"></div>
+      <div class="section-nav">
+        <button class="btn btn-primary" id="check-b" type="button">Comprobar Fase B</button>
+      </div>
+    </div>
+
+    <!-- ===== FASE C ===== -->
+    <div class="fase fase-c" id="fase-c">
+      <div class="fase-header">
+        <h3>Fase C · Reconoce elementos (8 ítems · 4 puntos)</h3>
+        <span class="fase-badge" id="badge-c">Pendiente</span>
+      </div>
+      <p class="text-muted" style="font-size:.95rem">Para cada tarjeta de elemento, elige el nombre correcto.</p>
+      <div id="fase-c-list"></div>
+      <div class="section-nav">
+        <button class="btn btn-primary" id="check-c" type="button">Comprobar Fase C</button>
+      </div>
+    </div>
+
+    <div class="section-nav hidden" id="final-nav">
+      <button class="btn btn-warm" id="ver-final" type="button">📊 Ver resultado final</button>
+    </div>
+    <div id="result-area"></div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div><strong>Cristina Ramos García</strong> · Física y Química · 2.º ESO · LOMLOE</div>
+    <div>Proyecto <strong>CITE-STEAM "IA, FP y robótica inclusiva"</strong> · IES San José de Badajoz</div>
+  </div>
+</footer>
+
+<script src="assets/quiz.js"></script>
+<script>
+  const esc = MateriaQuiz.escapeHtml;
+  const cssEscape = MateriaQuiz.cssEscape;
+
+  // ====== FASE A ======
+  const catsA = ["Sustancia pura", "Mezcla homogénea", "Mezcla heterogénea"];
+  const itemsA = [
+    { id: "a1",  text: "Agua pura",         correctCat: "Sustancia pura",       feedback: "El agua pura tiene siempre las mismas partículas: H₂O." },
+    { id: "a2",  text: "Aire",              correctCat: "Mezcla homogénea",     feedback: "El aire es una mezcla de gases que no se distinguen a simple vista." },
+    { id: "a3",  text: "Sal de cocina",     correctCat: "Sustancia pura",       feedback: "La sal (NaCl) es un compuesto puro, siempre igual." },
+    { id: "a4",  text: "Agua con arena",    correctCat: "Mezcla heterogénea",   feedback: "Se ven los dos componentes a simple vista." },
+    { id: "a5",  text: "Agua con azúcar",   correctCat: "Mezcla homogénea",     feedback: "El azúcar disuelto no se distingue: es una disolución." },
+    { id: "a6",  text: "Leche",             correctCat: "Mezcla homogénea",     feedback: "Parece uniforme aunque tenga grasas y proteínas disueltas." },
+    { id: "a7",  text: "Ensalada",          correctCat: "Mezcla heterogénea",   feedback: "Se distinguen perfectamente los ingredientes." },
+    { id: "a8",  text: "Oro puro",          correctCat: "Sustancia pura",       feedback: "El oro puro está formado solo por átomos de Au." },
+    { id: "a9",  text: "Vinagre",           correctCat: "Mezcla homogénea",     feedback: "Ácido acético disuelto en agua: no se distinguen los componentes." },
+    { id: "a10", text: "Granito",           correctCat: "Mezcla heterogénea",   feedback: "Se ven a simple vista feldespato, cuarzo y mica." }
+  ];
+
+  function renderFaseA() {
+    const board = document.getElementById("fase-a-board");
+    let html = '<div class="classify-board">';
+    html += '<div class="classify-pool" data-cat="__pool__"><h4>Sin clasificar</h4>';
+    itemsA.forEach(function (it) {
+      html += '<div class="chip" draggable="true" data-id="' + esc(it.id) + '" data-correct="' + esc(it.correctCat) + '">'
+        + '<span>' + esc(it.text) + '</span>'
+        + '<button type="button" class="chip-menu" aria-label="Elegir categoría">Elegir ▾</button>'
+        + '</div>';
+    });
+    html += '</div>';
+    catsA.forEach(function (cat) {
+      html += '<div class="classify-col" data-cat="' + esc(cat) + '"><h4>' + esc(cat) + '</h4></div>';
+    });
+    html += '</div>';
+    board.innerHTML = html;
+
+    let dragged = null;
+    board.querySelectorAll(".chip").forEach(function (chip) {
+      chip.addEventListener("dragstart", function () { dragged = chip; chip.classList.add("dragging"); });
+      chip.addEventListener("dragend",   function () { if (dragged) dragged.classList.remove("dragging"); dragged = null; });
+      chip.querySelector(".chip-menu").addEventListener("click", function (e) {
+        e.stopPropagation();
+        const txt = chip.querySelector("span").textContent;
+        const choices = ["Sin clasificar"].concat(catsA);
+        MateriaQuiz.openModal(txt, choices, function (cat) {
+          const target = board.querySelector('[data-cat="' + (cat === "Sin clasificar" ? "__pool__" : cssEscape(cat)) + '"]');
+          if (target) target.appendChild(chip);
+        });
+      });
+    });
+
+    board.querySelectorAll(".classify-pool, .classify-col").forEach(function (col) {
+      col.addEventListener("dragover", function (e) { e.preventDefault(); col.classList.add("drop-hover"); });
+      col.addEventListener("dragleave", function () { col.classList.remove("drop-hover"); });
+      col.addEventListener("drop", function (e) {
+        e.preventDefault(); col.classList.remove("drop-hover");
+        if (dragged) col.appendChild(dragged);
+      });
+    });
+  }
+
+  const result = { A: null, B: null, C: null };
+
+  document.getElementById("check-a").addEventListener("click", function () {
+    let aciertos = 0;
+    const failures = [];
+    itemsA.forEach(function (it) {
+      const chip = document.querySelector('#fase-a-board .chip[data-id="' + cssEscape(it.id) + '"]');
+      const cat = chip ? (chip.parentElement.dataset.cat || "__pool__") : "__pool__";
+      const ok = cat === it.correctCat;
+      if (ok) {
+        aciertos++;
+        chip.style.background = "var(--success-bg)"; chip.style.borderColor = "var(--success)";
+      } else {
+        chip.style.background = "var(--error-bg)"; chip.style.borderColor = "var(--error)";
+        failures.push({ label: it.text, question: "Categoría correcta", correct: it.correctCat, feedback: it.feedback });
+      }
+      chip.setAttribute("draggable", "false");
+      const btn = chip.querySelector(".chip-menu"); if (btn) btn.style.display = "none";
+    });
+    result.A = { aciertos: aciertos, total: itemsA.length, pesoPunto: 0.4, failures: failures, titulo: "Fase A · Clasificación" };
+    document.getElementById("check-a").disabled = true;
+    document.getElementById("check-a").textContent = "Comprobado · " + aciertos + " / " + itemsA.length;
+    document.getElementById("badge-a").textContent = "Hecho · " + aciertos + " / " + itemsA.length;
+    document.getElementById("badge-a").classList.add("done");
+    maybeShowFinal();
+  });
+
+  // ====== FASE B ======
+  const modelosB = [
+    {
+      id: "b1",
+      render: '<div class="modelo-canvas"><span class="bola"></span></div>',
+      respuesta: "Átomo de un elemento",
+      feedback: "Un átomo suelto es la unidad más pequeña de un elemento."
+    },
+    {
+      id: "b2",
+      render: '<div class="modelo-canvas"><div class="pareja"><span class="bola"></span><span class="bola"></span></div></div>',
+      respuesta: "Molécula de un elemento",
+      feedback: "Cuando dos átomos iguales se unen forman una molécula del mismo elemento (ej.: O₂)."
+    },
+    {
+      id: "b3",
+      render: '<div class="modelo-canvas"><div class="pareja"><span class="bola"></span><span class="bola azul"></span></div></div>',
+      respuesta: "Molécula de un compuesto",
+      feedback: "Átomos de elementos distintos unidos forman un compuesto (ej.: H₂O, CO₂)."
+    },
+    {
+      id: "b4",
+      render: '<div class="modelo-canvas"><div class="cristal-mini">'
+        + '<span class="bola"></span><span class="bola azul"></span><span class="bola"></span><span class="bola azul"></span>'
+        + '<span class="bola azul"></span><span class="bola"></span><span class="bola azul"></span><span class="bola"></span>'
+        + '<span class="bola"></span><span class="bola azul"></span><span class="bola"></span><span class="bola azul"></span>'
+        + '<span class="bola azul"></span><span class="bola"></span><span class="bola azul"></span><span class="bola"></span>'
+        + '</div></div>',
+      respuesta: "Cristal",
+      feedback: "Los cristales tienen millones de átomos en red ordenada (ej.: NaCl)."
+    }
+  ];
+  const opcionesB = ["Átomo de un elemento", "Molécula de un elemento", "Molécula de un compuesto", "Cristal"];
+
+  function renderFaseB() {
+    const list = document.getElementById("fase-b-list");
+    let html = "";
+    modelosB.forEach(function (m, i) {
+      html += '<div class="select-row" data-idx="' + i + '">';
+      html += '<div class="modelo">' + m.render + '</div>';
+      html += '<select aria-label="Modelo ' + (i + 1) + '"><option value="">— Elige una opción —</option>';
+      opcionesB.forEach(function (op) { html += '<option value="' + esc(op) + '">' + esc(op) + '</option>'; });
+      html += '</select>';
+      html += '</div>';
+    });
+    list.innerHTML = html;
+  }
+
+  document.getElementById("check-b").addEventListener("click", function () {
+    let aciertos = 0;
+    const failures = [];
+    document.querySelectorAll("#fase-b-list .select-row").forEach(function (row, i) {
+      const sel = row.querySelector("select");
+      const val = sel.value;
+      const m = modelosB[i];
+      const ok = val === m.respuesta;
+      if (ok) {
+        aciertos++;
+        row.style.background = "var(--success-bg)";
+      } else {
+        row.style.background = "var(--error-bg)";
+        failures.push({ label: "Modelo " + (i + 1), question: "Tipo de partícula representada", correct: m.respuesta, feedback: m.feedback });
+      }
+      sel.disabled = true;
+    });
+    result.B = { aciertos: aciertos, total: modelosB.length, pesoPunto: 0.5, failures: failures, titulo: "Fase B · Modelos de partículas" };
+    document.getElementById("check-b").disabled = true;
+    document.getElementById("check-b").textContent = "Comprobado · " + aciertos + " / " + modelosB.length;
+    document.getElementById("badge-b").textContent = "Hecho · " + aciertos + " / " + modelosB.length;
+    document.getElementById("badge-b").classList.add("done");
+    maybeShowFinal();
+  });
+
+  // ====== FASE C ======
+  const elementosC = [
+    { sim: "H",  z: 1,  correcta: "Hidrógeno", opciones: ["Helio", "Hidrógeno", "Hafnio", "Holmio"], uso: "Forma el agua junto con el oxígeno", feedback: "H es el hidrógeno (Z = 1), el elemento más ligero. Forma el agua (H₂O) con el oxígeno." },
+    { sim: "O",  z: 8,  correcta: "Oxígeno",   opciones: ["Osmio", "Oro", "Boro", "Oxígeno"],        uso: "Necesario para respirar y para la combustión", feedback: "O es el oxígeno (Z = 8). Necesario para respirar y para que algo se queme." },
+    { sim: "C",  z: 6,  correcta: "Carbono",   opciones: ["Calcio", "Carbono", "Cobre", "Cloro"],    uso: "Base de toda la materia viva; también en el CO₂", feedback: "C es el carbono (Z = 6). Está en todos los seres vivos y en el CO₂." },
+    { sim: "Fe", z: 26, correcta: "Hierro",    opciones: ["Flúor", "Hierro", "Francio", "Fermio"],   uso: "Metal de construcción; se oxida formando óxido de hierro", feedback: "Fe es el hierro (Z = 26), de la palabra latina ferrum. Se oxida con el oxígeno del aire." },
+    { sim: "Na", z: 11, correcta: "Sodio",     opciones: ["Nitrógeno", "Sodio", "Níquel", "Neón"],   uso: "Forma la sal de cocina (NaCl) junto con el cloro", feedback: "Na es el sodio (Z = 11), del latín natrium. Con el cloro forma la sal común." },
+    { sim: "Ca", z: 20, correcta: "Calcio",    opciones: ["Carbono", "Calcio", "Cobre", "Cromo"],    uso: "En huesos, dientes y en la tiza (CaCO₃)", feedback: "Ca es el calcio (Z = 20). Está en los huesos, en los dientes y en la tiza." },
+    { sim: "Au", z: 79, correcta: "Oro",       opciones: ["Aluminio", "Oro", "Argón", "Arsénico"],   uso: "Metal precioso usado en joyería y electrónica", feedback: "Au es el oro (Z = 79), del latín aurum. Metal precioso." },
+    { sim: "Al", z: 13, correcta: "Aluminio",  opciones: ["Argón", "Azufre", "Aluminio", "Antimonio"], uso: "Muy ligero; en papel de aluminio y latas de refresco", feedback: "Al es el aluminio (Z = 13). Metal muy ligero, en latas y papel de aluminio." }
+  ];
+
+  function renderFaseC() {
+    const list = document.getElementById("fase-c-list");
+    let html = "";
+    elementosC.forEach(function (el, i) {
+      html += '<div class="elemento-card-fc" data-idx="' + i + '">';
+      html += '<div class="tarjeta">';
+      html += '<div class="z">Z = ' + el.z + '</div>';
+      html += '<div class="sim">' + esc(el.sim) + '</div>';
+      html += '</div>';
+      html += '<div class="pregunta">';
+      html += '<div class="text-muted" style="font-size:.85rem;margin-bottom:.3rem">' + esc(el.uso) + '</div>';
+      html += '<div class="options">';
+      el.opciones.forEach(function (op, j) {
+        const id = "c" + i + "_" + j;
+        html += '<label class="option" for="' + id + '">';
+        html += '<input type="radio" id="' + id + '" name="c' + i + '" value="' + esc(op) + '">';
+        html += '<span>' + esc(op) + '</span>';
+        html += '</label>';
+      });
+      html += '</div></div></div>';
+    });
+    list.innerHTML = html;
+    list.querySelectorAll(".option input").forEach(function (input) {
+      input.addEventListener("change", function () {
+        const parent = input.closest(".elemento-card-fc");
+        parent.querySelectorAll(".option").forEach(function (op) { op.classList.remove("checked"); });
+        input.closest(".option").classList.add("checked");
+      });
+    });
+  }
+
+  document.getElementById("check-c").addEventListener("click", function () {
+    let aciertos = 0;
+    const failures = [];
+    elementosC.forEach(function (el, i) {
+      const sel = document.querySelector('#fase-c-list input[name="c' + i + '"]:checked');
+      const val = sel ? sel.value : "";
+      const card = document.querySelector('#fase-c-list .elemento-card-fc[data-idx="' + i + '"]');
+      const ok = val === el.correcta;
+      if (ok) {
+        aciertos++;
+        card.style.borderLeft = "4px solid var(--success)";
+        card.style.background = "var(--success-bg)";
+      } else {
+        card.style.borderLeft = "4px solid var(--error)";
+        card.style.background = "var(--error-bg)";
+        failures.push({ label: el.sim + " (Z = " + el.z + ")", question: "Nombre del elemento", correct: el.correcta, feedback: el.feedback });
+      }
+      card.querySelectorAll(".option input").forEach(function (i) { i.disabled = true; });
+    });
+    result.C = { aciertos: aciertos, total: elementosC.length, pesoPunto: 0.5, failures: failures, titulo: "Fase C · Reconocimiento de elementos" };
+    document.getElementById("check-c").disabled = true;
+    document.getElementById("check-c").textContent = "Comprobado · " + aciertos + " / " + elementosC.length;
+    document.getElementById("badge-c").textContent = "Hecho · " + aciertos + " / " + elementosC.length;
+    document.getElementById("badge-c").classList.add("done");
+    maybeShowFinal();
+  });
+
+  function maybeShowFinal() {
+    if (result.A && result.B && result.C) {
+      document.getElementById("final-nav").classList.remove("hidden");
+    }
+  }
+
+  document.getElementById("ver-final").addEventListener("click", function () {
+    const puntosA = result.A.aciertos * result.A.pesoPunto;
+    const puntosB = result.B.aciertos * result.B.pesoPunto;
+    const puntosC = result.C.aciertos * result.C.pesoPunto;
+    const total = Math.round((puntosA + puntosB + puntosC) * 10) / 10;
+    const max = 10;
+    const failures = [].concat(result.A.failures, result.B.failures, result.C.failures);
+    const bloques = [
+      { titulo: result.A.titulo + " (4 pts)", aciertos: result.A.aciertos, total: result.A.total },
+      { titulo: result.B.titulo + " (2 pts)", aciertos: result.B.aciertos, total: result.B.total },
+      { titulo: result.C.titulo + " (4 pts)", aciertos: result.C.aciertos, total: result.C.total }
+    ];
+
+    // Renderizar manualmente para mostrar la nota /10 directamente
+    const cont = document.getElementById("result-area");
+    const percent = Math.round((total / max) * 100);
+    let msg;
+    if (percent >= 80) msg = { className: "exito", text: "¡Muy bien! Has demostrado que dominas el tema." };
+    else if (percent >= 50) msg = { className: "medio", text: "Casi lo tienes. Repasa los ítems que te ha mostrado abajo." };
+    else msg = { className: "bajo", text: "Aún hay que trabajarlo. Revisa el tema en la web e inténtalo de nuevo." };
+
+    let html = '<div class="result-screen">';
+    html += '<h2>Resultado final</h2>';
+    html += '<div class="result-score">' + total + ' / 10</div>';
+    html += '<div class="result-percent">' + percent + ' %</div>';
+    html += '<div class="result-message ' + msg.className + '">' + msg.text + '</div>';
+    html += '<div class="result-bloques"><h4>Desglose por fase</h4><ul>';
+    bloques.forEach(function (b) {
+      html += '<li><strong>' + esc(b.titulo) + ':</strong> ' + b.aciertos + ' / ' + b.total + ' ítems</li>';
+    });
+    html += '</ul></div>';
+
+    if (failures.length) {
+      html += '<h3 class="mt-2">Repasa estos ítems</h3><div class="feedback-list">';
+      failures.forEach(function (f) {
+        html += '<div class="feedback-item">';
+        html += '<div class="q">' + esc(f.label) + ' · ' + esc(f.question) + '</div>';
+        html += '<div class="correct">Respuesta correcta: ' + esc(f.correct) + '</div>';
+        html += '<div class="why">' + esc(f.feedback) + '</div>';
+        html += '</div>';
+      });
+      html += '</div>';
+    } else {
+      html += '<p class="mt-2"><strong>¡Sin errores!</strong></p>';
+    }
+
+    html += '<div class="result-capture">📸 Haz una captura de esta pantalla y entrégala en Classroom.</div>';
+    html += '<div class="section-nav">';
+    html += '<button class="btn btn-ghost" onclick="window.location.reload()">↻ Volver a intentarlo</button>';
+    html += '<a class="btn btn-primary" href="index.html">← Volver a la web</a>';
+    html += '</div>';
+    html += '</div>';
+
+    cont.innerHTML = html;
+    document.getElementById("ver-final").disabled = true;
+    cont.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // Inicial
+  renderFaseA();
+  renderFaseB();
+  renderFaseC();
+</script>
+
+</body>
+</html>

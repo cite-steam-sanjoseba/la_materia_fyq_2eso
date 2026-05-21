@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T2 · Cambio de unidades · 2.º ESO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .escalera-mini {
+      display: flex; flex-wrap: wrap; gap: 4px;
+      margin: .5rem 0 .8rem;
+    }
+    .escalera-mini .esc-chip {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      color: var(--text-soft);
+      border-radius: 8px;
+      padding: .3rem .55rem;
+      font-family: "Courier New", monospace;
+      font-weight: 700;
+      font-size: .85rem;
+      min-width: 36px; text-align: center;
+    }
+    .escalera-mini .esc-chip.start {
+      background: #dbeafe;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .escalera-mini .esc-chip.end {
+      background: #fef3c7;
+      border-color: var(--warm);
+      color: #92400e;
+    }
+    .escalera-mini .esc-arrow {
+      display: inline-flex; align-items: center;
+      color: var(--muted); font-weight: 700;
+    }
+    .escalera-info-mini {
+      font-size: .85rem; color: var(--muted);
+      margin-top: -.4rem; margin-bottom: .6rem;
+    }
+  </style>
+</head>
+<body class="task-page">
+
+<header class="task-header">
+  <div class="container">
+    <div class="task-title">
+      <h1>📏 Tarea 2 · Cambio de unidades</h1>
+      <span>Física y Química · 2.º ESO · IES San José de Badajoz</span>
+    </div>
+    <a class="btn btn-ghost" style="color:#f8fafc;border-color:#f8fafc" href="index.html">← Volver a la web</a>
+  </div>
+</header>
+
+<main class="task-main">
+  <div class="container">
+
+    <div class="task-intro">
+      <p><strong>Instrucciones.</strong> Hay 12 conversiones de unidades. Para cada una verás la escalera de unidades correspondiente. <strong>Escribe solo el número resultado</strong>, sin unidades. Puedes usar coma o punto para los decimales (por ejemplo: <strong>0,5</strong> o <strong>0.5</strong>). Cuando termines todos los ejercicios, pulsa <strong>“Ver resultado”</strong>. <strong>Haz captura de pantalla y entrégala en Classroom.</strong></p>
+    </div>
+
+    <div id="quiz-area"></div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div><strong>Cristina Ramos García</strong> · Física y Química · 2.º ESO · LOMLOE</div>
+    <div>Proyecto <strong>CITE-STEAM "IA, FP y robótica inclusiva"</strong> · IES San José de Badajoz</div>
+  </div>
+</footer>
+
+<script src="assets/quiz.js"></script>
+<script>
+  // Escaleras (unidades de mayor a menor)
+  const ESCALERAS = {
+    longitud:  { uds: ["km","hm","dam","m","dm","cm","mm"], factor: 10,  info: "Cada peldaño: ×10 bajando · ÷10 subiendo" },
+    masa:      { uds: ["kg","hg","dag","g","dg","cg","mg"], factor: 10,  info: "Cada peldaño: ×10 bajando · ÷10 subiendo" },
+    capacidad: { uds: ["kL","hL","daL","L","dL","cL","mL"], factor: 10,  info: "Cada peldaño: ×10 bajando · ÷10 subiendo" },
+    superficie:{ uds: ["km²","hm²","dam²","m²","dm²","cm²","mm²"], factor: 100,  info: "Cada peldaño: ×100 bajando · ÷100 subiendo (superficie)" },
+    volumen:   { uds: ["km³","hm³","dam³","m³","dm³","cm³","mm³"], factor: 1000, info: "Cada peldaño: ×1000 bajando · ÷1000 subiendo (volumen)" }
+  };
+
+  function escaleraHtml(magnitud, fromUd, toUd) {
+    const e = ESCALERAS[magnitud];
+    if (!e) return "";
+    let html = '<div class="escalera-mini">';
+    e.uds.forEach(function (u, i) {
+      let cls = "esc-chip";
+      if (u === fromUd) cls += " start";
+      else if (u === toUd) cls += " end";
+      html += '<span class="' + cls + '">' + u + '</span>';
+      if (i < e.uds.length - 1) html += '<span class="esc-arrow">›</span>';
+    });
+    html += '</div>';
+    html += '<div class="escalera-info-mini"><strong>Inicio</strong> (azul) → <strong>destino</strong> (naranja). ' + e.info + '.</div>';
+    return html;
+  }
+
+  // Para los ítems sin escalera concreta (relaciones), bloque visual sencillo
+  const relacionLD = '<div class="escalera-info-mini" style="background:var(--surface-alt);padding:.6rem .8rem;border-radius:8px;border-left:4px solid var(--primary);font-size:1rem;color:var(--text-soft)"><strong>Recuerda:</strong> 1 L = 1 dm³ · 1 mL = 1 cm³ · 1 L de agua ≈ 1 kg</div>';
+
+  const items = [
+    { enunciado: "Convierte 3 m a cm",     escaleraHtml: escaleraHtml("longitud", "m", "cm"),   respuesta: 300,   unidadDestino: "cm", feedback: "Bajas 2 peldaños: ×10 × ×10 = ×100. 3 × 100 = 300." },
+    { enunciado: "Convierte 500 mm a m",   escaleraHtml: escaleraHtml("longitud", "mm", "m"),   respuesta: 0.5,   unidadDestino: "m",  feedback: "Subes 3 peldaños: ÷1000. 500 ÷ 1000 = 0,5." },
+    { enunciado: "Convierte 2,5 km a m",   escaleraHtml: escaleraHtml("longitud", "km", "m"),   respuesta: 2500,  unidadDestino: "m",  feedback: "Bajas 3 peldaños: ×1000. 2,5 × 1000 = 2500." },
+    { enunciado: "Convierte 4500 g a kg",  escaleraHtml: escaleraHtml("masa", "g", "kg"),       respuesta: 4.5,   unidadDestino: "kg", feedback: "Subes 3 peldaños: ÷1000. 4500 ÷ 1000 = 4,5." },
+    { enunciado: "Convierte 0,3 kg a g",   escaleraHtml: escaleraHtml("masa", "kg", "g"),       respuesta: 300,   unidadDestino: "g",  feedback: "Bajas 3 peldaños: ×1000. 0,3 × 1000 = 300." },
+    { enunciado: "Convierte 2 L a mL",     escaleraHtml: escaleraHtml("capacidad", "L", "mL"),  respuesta: 2000,  unidadDestino: "mL", feedback: "Bajas 3 peldaños: ×1000. 2 × 1000 = 2000." },
+    { enunciado: "Convierte 350 mL a L",   escaleraHtml: escaleraHtml("capacidad", "mL", "L"),  respuesta: 0.35,  unidadDestino: "L",  feedback: "Subes 3 peldaños: ÷1000. 350 ÷ 1000 = 0,35." },
+    { enunciado: "1 L equivale a __ dm³",  escaleraHtml: relacionLD,                            respuesta: 1,     unidadDestino: "dm³",feedback: "1 litro es exactamente 1 decímetro cúbico." },
+    { enunciado: "250 mL equivalen a __ cm³", escaleraHtml: relacionLD,                         respuesta: 250,   unidadDestino: "cm³",feedback: "1 mL = 1 cm³. La cantidad no cambia, solo el nombre." },
+    { enunciado: "Convierte 2 m² a dm²",   escaleraHtml: escaleraHtml("superficie", "m²", "dm²"), respuesta: 200, unidadDestino: "dm²",feedback: "En superficie cada peldaño es ×100. 2 × 100 = 200." },
+    { enunciado: "Convierte 5000 cm² a m²",escaleraHtml: escaleraHtml("superficie", "cm²", "m²"), respuesta: 0.5, unidadDestino: "m²", feedback: "Subes 2 peldaños ÷100 × ÷100 = ÷10 000. 5000 ÷ 10 000 = 0,5." },
+    { enunciado: "Convierte 3 m³ a dm³",   escaleraHtml: escaleraHtml("volumen", "m³", "dm³"),  respuesta: 3000,  unidadDestino: "dm³",feedback: "En volumen cada peldaño es ×1000. 3 × 1000 = 3000." }
+  ];
+
+  MateriaQuiz.buildNumeric({
+    containerId: "quiz-area",
+    items: items
+  });
+</script>
+
+</body>
+</html>

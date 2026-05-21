@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T4 · Cambios físicos o químicos · 2.º ESO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="task-page">
+
+<header class="task-header">
+  <div class="container">
+    <div class="task-title">
+      <h1>🔥 Tarea 4 · Cambios físicos o químicos</h1>
+      <span>Física y Química · 2.º ESO · IES San José de Badajoz</span>
+    </div>
+    <a class="btn btn-ghost" style="color:#f8fafc;border-color:#f8fafc" href="index.html">← Volver a la web</a>
+  </div>
+</header>
+
+<main class="task-main">
+  <div class="container">
+
+    <div class="task-intro">
+      <p><strong>Instrucciones.</strong> Tienes 20 situaciones cotidianas. Clasifica cada una como <strong>cambio físico</strong> o <strong>cambio químico</strong>. <strong>En ordenador:</strong> arrastra cada tarjeta a la columna correcta. <strong>En móvil/tablet:</strong> pulsa <em>Elegir ▾</em> y elige. Piensa: ¿se forma una sustancia nueva, o solo cambia la forma/estado? Cuando termines, pulsa <strong>“Ver resultado”</strong>. <strong>Haz captura de pantalla y entrégala en Classroom.</strong></p>
+    </div>
+
+    <div id="quiz-area"></div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div><strong>Cristina Ramos García</strong> · Física y Química · 2.º ESO · LOMLOE</div>
+    <div>Proyecto <strong>CITE-STEAM "IA, FP y robótica inclusiva"</strong> · IES San José de Badajoz</div>
+  </div>
+</footer>
+
+<script src="assets/quiz.js"></script>
+<script>
+  const items = [
+    { id: "i1",  text: "Disolver azúcar en agua",            correctCat: "Cambio físico",  feedback: "El azúcar se puede recuperar evaporando el agua; no se forma una sustancia nueva." },
+    { id: "i2",  text: "Quemar leña",                        correctCat: "Cambio químico", feedback: "Se forman CO₂ y vapor de agua; es imposible recuperar la madera original." },
+    { id: "i3",  text: "Derretir un helado",                 correctCat: "Cambio físico",  feedback: "Solo cambia de sólido a líquido; sigue siendo la misma sustancia." },
+    { id: "i4",  text: "Freír un filete",                    correctCat: "Cambio químico", feedback: "Las proteínas se transforman: la carne cruda y la cocinada son distintas." },
+    { id: "i5",  text: "Romper un lápiz",                    correctCat: "Cambio físico",  feedback: "Solo cambia la forma; el material sigue siendo el mismo." },
+    { id: "i6",  text: "Oxidación de la cadena de la bici",  correctCat: "Cambio químico", feedback: "El hierro reacciona con el oxígeno y forma óxido de hierro, una sustancia nueva." },
+    { id: "i7",  text: "Hervir agua",                        correctCat: "Cambio físico",  feedback: "Solo cambia de líquido a gas; sigue siendo H₂O." },
+    { id: "i8",  text: "Tostar pan",                         correctCat: "Cambio químico", feedback: "El almidón se transforma; el pan tostado no puede volver a ser pan blanco." },
+    { id: "i9",  text: "Triturar un alimento",               correctCat: "Cambio físico",  feedback: "Solo cambia el tamaño; la composición no cambia." },
+    { id: "i10", text: "Encender una vela",                  correctCat: "Cambio químico", feedback: "La parafina arde y produce CO₂ y vapor: sustancias nuevas." },
+    { id: "i11", text: "Moldear plastilina",                 correctCat: "Cambio físico",  feedback: "Solo cambia la forma; la plastilina es la misma." },
+    { id: "i12", text: "Alimento caducado en mal estado",    correctCat: "Cambio químico", feedback: "Las bacterias han transformado la sustancia; ya no es lo mismo." },
+    { id: "i13", text: "Aplastar una lata de refresco",      correctCat: "Cambio físico",  feedback: "Solo cambia la forma del metal; el aluminio sigue siendo aluminio." },
+    { id: "i14", text: "Teñirse el pelo",                    correctCat: "Cambio químico", feedback: "El tinte reacciona con la queratina del pelo; el cambio es permanente." },
+    { id: "i15", text: "Rasgar un folio",                    correctCat: "Cambio físico",  feedback: "Solo se divide el papel; el papel sigue siendo papel." },
+    { id: "i16", text: "Cocinar un bizcocho",                correctCat: "Cambio químico", feedback: "Los ingredientes crudos se transforman en una sustancia nueva al hornear." },
+    { id: "i17", text: "Pintarse las uñas",                  correctCat: "Cambio físico",  feedback: "El esmalte solo cubre la superficie; la uña no cambia su composición." },
+    { id: "i18", text: "Encender un petardo",                correctCat: "Cambio químico", feedback: "Explosión: reacción muy rápida que produce gases y luz, sustancias nuevas." },
+    { id: "i19", text: "Hacerse un tatuaje",                 correctCat: "Cambio físico",  feedback: "El pigmento queda depositado en la piel sin reaccionar con ella." },
+    { id: "i20", text: "Echar lejía en la ropa",             correctCat: "Cambio químico", feedback: "La lejía oxida los pigmentos de las manchas transformándolos químicamente." }
+  ];
+
+  MateriaQuiz.buildClassify({
+    containerId: "quiz-area",
+    categories: ["Cambio físico", "Cambio químico"],
+    items: MateriaQuiz.shuffle(items),
+    scaleTo: 10
+  });
+</script>
+
+</body>
+</html>

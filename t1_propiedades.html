@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T1 · Materia y propiedades · 2.º ESO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="task-page">
+
+<header class="task-header">
+  <div class="container">
+    <div class="task-title">
+      <h1>⚗️ Tarea 1 · Materia y propiedades</h1>
+      <span>Física y Química · 2.º ESO · IES San José de Badajoz</span>
+    </div>
+    <a class="btn btn-ghost" style="color:#f8fafc;border-color:#f8fafc" href="index.html">← Volver a la web</a>
+  </div>
+</header>
+
+<main class="task-main">
+  <div class="container">
+
+    <div class="task-intro">
+      <p><strong>Instrucciones.</strong> Son 12 preguntas de opción múltiple. Lee cada pregunta y elige la respuesta correcta. Cuando termines, pulsa <strong>“Ver resultado”</strong>. Al final aparecerá tu puntuación y los ítems que has fallado, con la explicación. <strong>Haz captura de pantalla y entrégala en Classroom.</strong></p>
+    </div>
+
+    <div id="quiz-area"></div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div><strong>Cristina Ramos García</strong> · Física y Química · 2.º ESO · LOMLOE</div>
+    <div>Proyecto <strong>CITE-STEAM "IA, FP y robótica inclusiva"</strong> · IES San José de Badajoz</div>
+  </div>
+</footer>
+
+<script src="assets/quiz.js"></script>
+<script>
+  const items = [
+    {
+      q: "¿Qué es la materia?",
+      options: [
+        "Todo lo que tiene masa y ocupa un espacio",
+        "Solo lo que podemos ver",
+        "Solo los líquidos y sólidos",
+        "Todo lo que tiene energía"
+      ],
+      correctIndex: 0,
+      feedback: "La materia incluye también los gases, aunque no los veas. Lo importante es que tenga masa y ocupe un espacio."
+    },
+    {
+      q: "¿Cuál es la unidad de masa en el Sistema Internacional?",
+      options: ["Gramo (g)", "Kilogramo (kg)", "Libra (lb)", "Newton (N)"],
+      correctIndex: 1,
+      feedback: "El gramo es muy usado, pero la unidad oficial del SI es el kilogramo."
+    },
+    {
+      q: "¿Cuál es la unidad de longitud en el SI?",
+      options: ["Centímetro (cm)", "Kilómetro (km)", "Metro (m)", "Pie (ft)"],
+      correctIndex: 2,
+      feedback: "El metro es la unidad base; cm y km son submúltiplo y múltiplo."
+    },
+    {
+      q: "¿Qué propiedad mide el espacio que ocupa la materia?",
+      options: ["Masa", "Volumen", "Densidad", "Temperatura"],
+      correctIndex: 1,
+      feedback: "El volumen mide el espacio que ocupa un cuerpo, sin importar su forma."
+    },
+    {
+      q: "¿Qué instrumento se usa para medir masa?",
+      options: ["Termómetro", "Regla", "Probeta", "Balanza"],
+      correctIndex: 3,
+      feedback: "La regla mide longitud, la probeta volumen de líquido, el termómetro temperatura. La masa se mide con balanza."
+    },
+    {
+      q: "¿Cuál de estas es una propiedad específica?",
+      options: ["Masa", "Volumen", "Temperatura de ebullición", "Peso"],
+      correctIndex: 2,
+      feedback: "Masa y volumen las tiene cualquier material; la temperatura de ebullición identifica la sustancia."
+    },
+    {
+      q: "El agua hierve a 100 °C. Eso es su…",
+      options: [
+        "Temperatura de fusión",
+        "Punto de congelación",
+        "Temperatura de ebullición",
+        "Densidad"
+      ],
+      correctIndex: 2,
+      feedback: "Fusión: sólido → líquido. Ebullición: líquido → gas."
+    },
+    {
+      q: "¿Qué mide la densidad?",
+      options: [
+        "El peso del objeto",
+        "El tamaño del objeto",
+        "La masa que hay en cada unidad de volumen",
+        "La dureza del material"
+      ],
+      correctIndex: 2,
+      feedback: "Densidad = masa / volumen. Indica cuánto pesa cada cm³ o cada litro."
+    },
+    {
+      q: "¿Cuál es la unidad de temperatura en el SI?",
+      options: [
+        "Grado Celsius (°C)",
+        "Fahrenheit (°F)",
+        "Kelvin (K)",
+        "Julio (J)"
+      ],
+      correctIndex: 2,
+      feedback: "En clase usamos °C, pero la unidad oficial del SI es el Kelvin."
+    },
+    {
+      q: "¿Qué instrumento mide el volumen de un líquido?",
+      options: ["Balanza", "Probeta graduada", "Termómetro", "Dinamómetro"],
+      correctIndex: 1,
+      feedback: "La probeta tiene marcas para leer el volumen del líquido directamente."
+    },
+    {
+      q: "¿Cuál de estas es una propiedad general de la materia?",
+      options: ["Temperatura de fusión", "Densidad", "Volumen", "Color"],
+      correctIndex: 2,
+      feedback: "Las propiedades generales las tiene toda la materia; el volumen lo tiene todo. Las demás identifican la sustancia."
+    },
+    {
+      q: "El hierro funde a 1538 °C y el hielo a 0 °C. Eso nos permite…",
+      options: [
+        "Calcular su densidad",
+        "Distinguir unas sustancias de otras",
+        "Saber su volumen",
+        "Conocer su masa"
+      ],
+      correctIndex: 1,
+      feedback: "La temperatura de fusión es específica: sirve para identificar la sustancia."
+    }
+  ];
+
+  MateriaQuiz.buildMultiple({
+    containerId: "quiz-area",
+    items: items
+  });
+</script>
+
+</body>
+</html>
